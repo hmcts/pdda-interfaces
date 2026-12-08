@@ -68,7 +68,7 @@ public class BranchEventXmlNode extends EventXmlNode {
     public List<Object> getList(String key) {
         Object value = map.get(key);
         if (LOG.isDebugEnabled()) {
-            LOG.debug(key + ": " + value);
+            LOG.debug("Branch value processed for key={}", key);
         }
         if (value instanceof List) {
             return (List) value;

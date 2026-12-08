@@ -38,7 +38,7 @@ public abstract class AbstractListXmlMergeUtils extends AbstractXmlMergeUtils {
     }
 
     public Date getListStartDateFromDocument(final Document document) {
-        LOG.debug("getListStartDateFromDocument({})", document);
+        LOG.debug("getListStartDateFromDocument called");
         Date result = null;
         if (document != null) {
             NodeList listHeaderNodes = document.getElementsByTagName(Tag.LIST_HEADER.value);
@@ -54,7 +54,7 @@ public abstract class AbstractListXmlMergeUtils extends AbstractXmlMergeUtils {
     }
 
     public Date getListEndDateFromDocument(final Document document) {
-        LOG.debug("getListEndDateFromDocument({})", document);
+        LOG.debug("getListEndDateFromDocument called");
         Date result = null;
         if (document != null) {
             NodeList listHeaderNodes = document.getElementsByTagName(Tag.LIST_HEADER.value);
@@ -70,7 +70,7 @@ public abstract class AbstractListXmlMergeUtils extends AbstractXmlMergeUtils {
     }
 
     public String getCourtHouseCodeFromDocument(final Document document) {
-        LOG.debug("getCourtHouseCodeFromDocument({})", document);
+        LOG.debug("getCourtHouseCodeFromDocument called");
         String result = null;
         if (document != null) {
             NodeList listHeaderNodes = document.getElementsByTagName(Tag.CROWN_COURT.value);

@@ -296,8 +296,7 @@ public class ListObjectHelper implements Serializable {
             String judgeTitle = nodesMap.get(TITLE);
             String judgeFirstname = nodesMap.get(FIRSTNAME + ".1");
             String judgeSurname = nodesMap.get(SURNAME);
-            LOG.debug("Court ID: {}, Judge Title: {}, Firstname: {}, Surname: {}",
-                courtId, judgeTitle, judgeFirstname, judgeSurname);
+            LOG.debug("Validating judge for courtId={}", courtId);
             return dataHelper.validateJudge(courtId, judgeTitle, judgeFirstname, judgeSurname);
         }
         return Optional.empty();

@@ -130,8 +130,7 @@ public class SftpService extends XhibitPddaHelper {
             ssh.connect(sftpConfig.getHost(), sftpConfig.getPort());
 
             // Do the authentication based on the configuration; CP first, then XHIBIT
-            LOG.debug("About to authenticate with CP credentials: {} and {}",
-                sftpConfig.getCpUsername(), sftpConfig.getCpPassword());
+            LOG.debug("About to authenticate with CP credentials");
             ssh.authPassword(sftpConfig.getCpUsername(), sftpConfig.getCpPassword());
 
             sftpConfig.setSshClient(ssh);
@@ -606,9 +605,7 @@ public class SftpService extends XhibitPddaHelper {
                 if (caseType != null && caseNumber != null
                     && courtRoomIdentifier.getCourtId() != null
                     && courtRoomIdentifier.getCourtRoomId() != null) {
-                    LOG.debug("All fields present for CaseStatusEvent: {}, {}, {}, {}", caseType,
-                        caseNumber, courtRoomIdentifier.getCourtId(),
-                        courtRoomIdentifier.getCourtRoomId());
+                    LOG.debug("All required fields present for CaseStatusEvent");
 
                     // Drill down to the scheduledHearingDao record
                     XhbScheduledHearingDao scheduledHearingDao =

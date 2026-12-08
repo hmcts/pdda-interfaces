@@ -78,7 +78,7 @@ public abstract class DisplayConfigurationWorkerChanges {
      */
     public RenderChanges getRenderChanges(CourtConfigurationChange change) {
         LOG.debug("Entering getRenderChanges(CourtConfigurationChange)");
-        LOG.debug("getRenderChanges({})", change);
+        LOG.debug("getRenderChanges for courtId={}", change.getCourtId());
         if (!change.getCourtId().equals(courtId)) {
             throw new PublicDisplayRuntimeException(
                 "Problem getting render changes fopr a configuration change: "

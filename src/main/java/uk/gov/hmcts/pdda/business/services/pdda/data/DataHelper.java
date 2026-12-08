@@ -127,13 +127,11 @@ public class DataHelper extends FinderHelper {
 
     public Optional<XhbRefJudgeDao> validateJudge(final Integer courtId,
         final String judgeTitle, final String judgeFirstname, final String judgeSurname) {
-        LOG.debug("validateJudge(), courtId:{}, judgeTitle:{}, "
-            + "judgeFirstname:{}, judgeSurname:{}", courtId, judgeTitle, judgeFirstname, judgeSurname);
+        LOG.debug("validateJudge(), courtId={}", courtId);
         Optional<XhbRefJudgeDao> result =
             findJudge(courtId, judgeFirstname, judgeSurname);
         if (result.isEmpty()) {
-            LOG.debug("Creating new XhbRefJudge for courtId:{}, judgeTitle:{}, judgeFirstname:{}, judgeSurname:{}",
-                courtId, judgeTitle, judgeFirstname, judgeSurname);
+            LOG.debug("Creating new XhbRefJudge for courtId={}", courtId);
             result = createRefJudge(courtId, judgeTitle, judgeFirstname, judgeSurname);
         }
         return result;

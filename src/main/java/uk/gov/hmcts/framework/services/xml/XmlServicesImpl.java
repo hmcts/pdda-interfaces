@@ -122,7 +122,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
      */
     @Override
     public Document createDocFromValue(CsValueObject obj) {
-        LOG.debug("START: createDocFromValue(CSValueObject) ATTRIBUTE = {}", obj);
+        LOG.debug("START: createDocFromValue(CSValueObject)");
         try {
             DocumentBuilder builder = DOCUMENTBUILDERFACTORY.newDocumentBuilder();
             Document doc = builder.newDocument();
@@ -160,7 +160,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
             array.add(collectionElement);
         }
 
-        LOG.debug("{} Exited OK :: {}", methodName, array);
+        LOG.debug("{} Exited OK; generated {} element(s)", methodName, array.size());
         return array;
     }
 
@@ -274,8 +274,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
             Node valueNode = XPathAPI.selectSingleNode(eventDocument, xpath);
 
             if (valueNode != null) { // Is there a node for the XPath?
-                LOG.debug("getXpathFromLogEntry() : Returning xpath value {}",
-                    valueNode.getNodeValue());
+                LOG.debug("getXpathFromLogEntry() : XPath value found");
                 return valueNode.getNodeValue();
             } else {
                 throw new CsUnrecoverableException(

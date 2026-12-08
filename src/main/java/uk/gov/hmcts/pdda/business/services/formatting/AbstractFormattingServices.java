@@ -97,7 +97,7 @@ public class AbstractFormattingServices extends AbstractFormattingRepositories {
 
     protected void updatePostMerge(final XhbCppFormattingMergeDao formattingMergeVal,
         final String clobData) {
-        LOG.debug("updatePostMerge({},{})", formattingMergeVal, clobData);
+        LOG.debug("updatePostMerge called");
         // Create new XhbClob record and return the ClobId
         XhbClobDao clobVal = new XhbClobDao();
         clobVal.setClobData(clobData);

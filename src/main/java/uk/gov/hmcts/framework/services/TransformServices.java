@@ -1,16 +1,11 @@
 package uk.gov.hmcts.framework.services;
 
-import org.apache.xml.serializer.DOMSerializer;
-import org.apache.xml.serializer.OutputPropertiesFactory;
-import org.apache.xml.serializer.Serializer;
-import org.apache.xml.serializer.SerializerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import uk.gov.hmcts.framework.exception.CsUnrecoverableException;
 import uk.gov.hmcts.framework.exception.Message;
 
-import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
 import java.util.Iterator;
@@ -62,9 +57,7 @@ public class TransformServices extends TemplateServices {
             throw new IllegalArgumentException("xslName: null");
         }
 
-        if (LOG.isDebugEnabled()) {
-            LOG.debug("Source: {}", documentToString(document));
-        }
+        LOG.debug("Transform source document received");
         return transform(new DOMSource(document), getSystemId(xslName, locale), locale, parameterMap);
     }
 
@@ -79,10 +72,9 @@ public class TransformServices extends TemplateServices {
      */
     protected String transform(Source source, String systemId, Locale locale, Map<?, ?> parameterMap) {
         if (LOG.isDebugEnabled()) {
-            LOG.debug("Transform: systemId: " + systemId + " locale: " + locale + " parameters: "
-                + parameterMapToString(parameterMap));
+            LOG.debug("Transform started for systemId={} and locale={}", systemId, locale);
             String xml = transformNow(source, systemId, locale, parameterMap);
-            LOG.debug("Result: {}", xml);
+            LOG.debug("Transform completed");
             return xml;
         }
         return transformNow(source, systemId, locale, parameterMap);
@@ -188,28 +180,6 @@ public class TransformServices extends TemplateServices {
             } else {
                 return "none";
             }
-        }
-    }
-
-    /**
-     * Convert a document to a String (this is used for debug output).
-
-     * @param document the docuemnt to convert
-     * @return a String containing the xml
-     */
-    private static String documentToString(Document document) {
-        try {
-            StringWriter buffer = new StringWriter();
-
-            Serializer serializer =
-                SerializerFactory.getSerializer(OutputPropertiesFactory.getDefaultMethodProperties("XML"));
-            serializer.setWriter(buffer);
-            DOMSerializer domSerializer = serializer.asDOMSerializer();
-            domSerializer.serialize(document);
-
-            return buffer.toString();
-        } catch (IOException ioe) {
-            return "Could not serialize Document: " + ioe;
         }
     }
 }

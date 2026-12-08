@@ -339,7 +339,7 @@ public class CathHelper {
         LOG.debug("sendToCath()");
         String clobData = getDocumentClob(document);
         if (clobData != null && !"".equals(clobData)) {
-            LOG.debug("Sending {} {} to CaTH", document.getDocumentTitle(), clobData);
+            LOG.debug("Sending document to CaTH");
             // Generate the CourtelJson object from the document type
             CourtelJson courtelJson = getJsonObjectByDocType(document);
             document = refreshDocument(document);

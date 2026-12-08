@@ -135,8 +135,7 @@ public class XhbRefJudgeRepository extends AbstractRepository<XhbRefJudgeDao> im
     @SuppressWarnings("unchecked")
     public Optional<XhbRefJudgeDao> findJudgeByCourtIdAndNameSafe(Integer courtId, 
         String judgeFirstname, String judgeSurname) {
-        LOG.debug("findJudgeByCourtIdAndNameSafe(courtId: {}, judgeFirstName: {}, judgeSurname: {} )",
-            courtId, judgeFirstname, judgeSurname);
+        LOG.debug("findJudgeByCourtIdAndNameSafe(courtId={})", courtId);
 
         try (EntityManager em = EntityManagerUtil.getEntityManager()) {
             Query query = em.createNamedQuery("XHB_REF_JUDGE.findJudgeByCourtIdAndNameSafe");

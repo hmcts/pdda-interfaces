@@ -215,11 +215,11 @@ public final class PublicNoticeXmlHelper {
 
                 Node defPnid = theAttributes.item(0);
                 log.debug(" Attribute name is {}", defPnid.getNodeName());
-                log.debug(" Attribute value is {}", defPnid.getNodeValue());
+                log.debug(" Attribute value present: {}", defPnid.getNodeValue() != null);
 
                 Node defPnStatus = theAttributes.item(1);
                 log.debug(" Attribute name is {}", defPnStatus.getNodeName());
-                log.debug(" Attribute value is {}", defPnStatus.getNodeValue());
+                log.debug(" Attribute value present: {}", defPnStatus.getNodeValue() != null);
 
                 theList.add(new DefinitivePublicNoticeStatusValue(Integer.valueOf(defPnid.getNodeValue()),
                     Boolean.parseBoolean(defPnStatus.getNodeValue())));

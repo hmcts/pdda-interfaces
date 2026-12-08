@@ -113,7 +113,7 @@ public class FileServlet extends HttpServlet {
         throws ServletException, IOException {
         String header = request.getHeader("If-Modified-Since");
         if (header == null) {
-            LOG.warn("Returning uncached page to: {}", request.getRemoteHost());
+            LOG.warn("Returning uncached page");
         }
 
         AbstractUri uri = extractUriFromRequest(request);
