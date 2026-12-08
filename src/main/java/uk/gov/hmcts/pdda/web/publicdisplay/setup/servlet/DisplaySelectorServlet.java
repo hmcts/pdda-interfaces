@@ -62,7 +62,7 @@ public class DisplaySelectorServlet extends HttpServlet {
 
     private void doRequest(HttpServletRequest request, HttpServletResponse response) {
         try {
-            log.debug("doRequest({},{})", request, response);
+            log.debug("doRequest() started");
             String courtIdStr = request.getParameter("courtId");
             if (courtIdStr == null) {
                 XhbCourtDao[] allCourts = getPdSetupControllerBean().getAllCourts();

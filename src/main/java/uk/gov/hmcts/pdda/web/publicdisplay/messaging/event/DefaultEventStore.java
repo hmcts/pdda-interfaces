@@ -35,7 +35,7 @@ public class DefaultEventStore implements EventStore {
             ((LinkedList<PublicDisplayEvent>) events).addLast(event);
             // Notify the waiting thread when an event arrives
             notifyAll();
-            log.debug("Pushed event to the queue: {}", event);
+            log.debug("Pushed event to the queue: type={}", event.getEventType());
         }
     }
 
@@ -68,7 +68,7 @@ public class DefaultEventStore implements EventStore {
             // Pop the event of the queue
             PublicDisplayEvent event = ((LinkedList<PublicDisplayEvent>) events).getFirst();
             events.remove(0);
-            log.debug("Popped event into the queue: {}", event);
+            log.debug("Popped event from the queue: type={}", event.getEventType());
     
             return event;
         }

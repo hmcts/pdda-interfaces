@@ -125,7 +125,7 @@ public abstract class XhibitPddaHelper extends PddaConfigHelper {
      * @param event Public display event
      */
     public void sendMessage(PublicDisplayEvent event) {
-        LOG.debug("sendMessage({})", event);
+        LOG.debug("sendMessage() for event type {}", event.getEventType());
         getPublicDisplayNotifier().sendMessage(event);
     }
 

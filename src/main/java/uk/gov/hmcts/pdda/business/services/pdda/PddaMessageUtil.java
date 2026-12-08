@@ -56,9 +56,8 @@ public final class PddaMessageUtil {
         final Integer courtId, final Integer courtRoomId, final Integer pddaMessageTypeId,
         final Long pddaMessageDataId, final Integer pddaBatchId, final String cpDocumentName,
         final String cpResponseGenerated, final String errorMessage, String status) {
-        LOG.debug("createMessage({},{},{},{},{},{},{},{},{})", pddaMessageHelper, courtId,
-            courtRoomId, pddaMessageTypeId, pddaMessageDataId, pddaBatchId, cpDocumentName,
-            cpResponseGenerated, errorMessage);
+        LOG.debug("createMessage for courtId={}, courtRoomId={}, pddaMessageTypeId={}", courtId,
+            courtRoomId, pddaMessageTypeId);
 
         // Populate the dao
         XhbPddaMessageDao dao = new XhbPddaMessageDao();
@@ -81,8 +80,7 @@ public final class PddaMessageUtil {
     public static Optional<XhbRefPddaMessageTypeDao> createMessageType(
         final PddaMessageHelper pddaMessageHelper, final String messageType,
         final LocalDateTime batchOpenedDatetime) {
-        LOG.debug("createMessageType({},{},{})", pddaMessageHelper, messageType,
-            batchOpenedDatetime);
+        LOG.debug("createMessageType for messageType={}", messageType);
 
         // Populate the dao
         XhbRefPddaMessageTypeDao dao = new XhbRefPddaMessageTypeDao();
@@ -96,7 +94,7 @@ public final class PddaMessageUtil {
     public static Optional<XhbClobDao> createClob(XhbClobRepository clobRepository,
         String clobData) {
         if (clobData != null) {
-            LOG.debug("createClob({},{})", clobRepository, clobData);
+            LOG.debug("createClob with data present");
             XhbClobDao dao = new XhbClobDao();
             dao.setClobData(clobData);
             return clobRepository.update(dao);
@@ -106,8 +104,7 @@ public final class PddaMessageUtil {
 
     public static void updatePddaMessageRecords(PddaMessageHelper pddaMessageHelper,
         List<XhbPddaMessageDao> messages, String userDisplayName) {
-        LOG.debug("updatePddaMessageRecords({},{},{})", pddaMessageHelper, messages,
-            userDisplayName);
+        LOG.debug("updatePddaMessageRecords for {} message(s)", messages.size());
         // Update CP_RESPONSE_GENERATED = 'Y' for this record now that it has a response
         if (!messages.isEmpty()) {
             for (XhbPddaMessageDao dao : messages) {
@@ -177,65 +174,55 @@ public final class PddaMessageUtil {
         XhbCourtSiteRepository courtSiteRepository) {
 
         if (event instanceof ActivateCaseEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for ActivateCaseEvent for case {}", event,
-                newEvent.getCaseChangeInformation());
+            LOG.debug("Translating ActivateCaseEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof AddCaseEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for AddCaseEvent for case {}", event,
-                newEvent.getCaseChangeInformation());
+            LOG.debug("Translating AddCaseEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof CaseStatusEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for caseStatusEvent for hearing {}", event,
-                newEvent.getCourtRoomIdentifier());
+            LOG.debug("Translating CaseStatusEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof ConfigurationChangeEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for PublicNoticeEvent for hearing {}", event,
-                newEvent);
+            LOG.debug("Translating ConfigurationChangeEvent");
             String courtName = newEvent.getChange().getCourtName();
             Integer newCourtId = getRealCourtId(courtName, courtRepository);
             newEvent.setConfigurationChange(new CourtConfigurationChange(newCourtId, courtName, true));
 
         } else if (event instanceof HearingStatusEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for HearingStatusEvent for hearing {}",
-                event, newEvent.getCourtRoomIdentifier());
+            LOG.debug("Translating HearingStatusEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof MoveCaseEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for MoveCaseEvent for hearing {}", event,
-                newEvent.getCourtRoomIdentifier());
+            LOG.debug("Translating MoveCaseEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof PublicNoticeEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for PublicNoticeEvent for hearing {}", event,
-                newEvent.getCourtRoomIdentifier());
+            LOG.debug("Translating PublicNoticeEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof UpdateCaseEvent newEvent) {
             // (Nit: message said "DeactivateCaseEvent" before—assuming that was a copy/paste.)
-            LOG.debug("translatePublicDisplayEvent({}) for UpdateCaseEvent for case {}", event,
-                newEvent.getCaseChangeInformation());
+            LOG.debug("Translating UpdateCaseEvent");
             remapUsing(newEvent::getCourtRoomIdentifier, newEvent::setCourtRoomIdentifier, courtRepository,
                 courtRoomRepository, courtSiteRepository);
 
         } else if (event instanceof PddaHearingProgressEvent newEvent) {
-            LOG.debug("translatePublicDisplayEvent({}) for PddaHearingProgressEvent for court {}", event,
-                newEvent.getCourtName());
+            LOG.debug("Translating PddaHearingProgressEvent");
             // Set the courtId from the pdda database using the courtName from xhibit
             List<XhbCourtDao> courtDao = courtRepository.findByCourtNameValueSafe(newEvent.getCourtName());
             newEvent.setCourtId(courtDao.get(0).getCourtId());
-            LOG.debug("Court name from XHIBIT: {} mapped to court id {}, on PDDA",
-                newEvent.getCourtName(), newEvent.getCourtId());
+            LOG.debug("Mapped PddaHearingProgressEvent to courtId={}", newEvent.getCourtId());
         } else {
-            LOG.debug("translatePublicDisplayEvent({}) for unknown event type", event);
+            LOG.debug("Ignoring unknown public display event type");
         }
         return event;
     }

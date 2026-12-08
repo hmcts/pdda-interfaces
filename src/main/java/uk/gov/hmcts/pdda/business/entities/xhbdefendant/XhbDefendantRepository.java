@@ -91,8 +91,7 @@ public class XhbDefendantRepository extends AbstractRepository<XhbDefendantDao>
 
             Object result = resultList.get(0);
             if (result instanceof XhbDefendantDao) {
-                LOG.debug("findByDefendantNameSafe - Returning result for courtId: {}, surname: {}",
-                    courtId, surname);
+                LOG.debug("findByDefendantNameSafe - Returning result for courtId={}", courtId);
                 return Optional.of((XhbDefendantDao) result);
             } else {
                 LOG.warn("findByDefendantNameSafe - Unexpected result type: {}",
@@ -101,8 +100,8 @@ public class XhbDefendantRepository extends AbstractRepository<XhbDefendantDao>
             }
 
         } catch (Exception e) {
-            LOG.error("Error in findByDefendantNameSafe({}, {}, {}, {}, {}, {}): {}", courtId,
-                firstName, middleName, surname, gender, dateOfBirth, e.getMessage(), e);
+            LOG.error("Error in findByDefendantNameSafe for courtId={}: {}", courtId,
+                e.getMessage(), e);
             return Optional.empty();
         }
     }

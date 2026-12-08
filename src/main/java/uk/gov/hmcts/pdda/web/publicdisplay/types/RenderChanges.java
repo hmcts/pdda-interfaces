@@ -90,7 +90,7 @@ public class RenderChanges {
     public boolean addStartDocument(final DisplayDocumentUri doc,
         PdDataControllerBean pdDataControllerBean,
         DisplayStoreControllerBean displayStoreControllerBean) {
-        log.debug("addStartDocument() called, uri: {}", doc);
+        log.debug("addStartDocument() called");
         return documentsToStartRendering
             .add(new DisplayDocument(doc, pdDataControllerBean, displayStoreControllerBean));
     }
@@ -104,7 +104,7 @@ public class RenderChanges {
      */
     public boolean addStartRotationSet(final DisplayRotationSetData set,
         DisplayStoreControllerBean displayStoreControllerBean) {
-        log.debug("addStartRotationSet() called, set: {}", set);
+        log.debug("addStartRotationSet() called");
         return displayRotationSetsToStartRendering
             .add(new DisplayRotationSet(set, displayStoreControllerBean));
     }
@@ -119,7 +119,7 @@ public class RenderChanges {
     public boolean addStopDocument(final DisplayDocumentUri doc,
         PdDataControllerBean pdDataControllerBean,
         DisplayStoreControllerBean displayStoreControllerBean) {
-        log.debug("addStopDocument() called, uri: {}", doc);
+        log.debug("addStopDocument() called");
         return documentsToStopRendering
             .add(new DisplayDocument(doc, pdDataControllerBean, displayStoreControllerBean));
     }
@@ -133,7 +133,7 @@ public class RenderChanges {
      */
     public boolean addStopRotationSet(final DisplayRotationSetData set,
         DisplayStoreControllerBean displayStoreControllerBean) {
-        log.debug("addStopRotationSet() called, set: {}", set);
+        log.debug("addStopRotationSet() called");
         return displayRotationSetsToStopRendering
             .add(new DisplayRotationSet(set, displayStoreControllerBean));
     }

@@ -41,7 +41,7 @@ public abstract class AbstractXmlMergeUtils extends AbstractXmlUtils {
     }
 
     public Document merge(final Document... documents) throws IOException, XPathExpressionException {
-        LOG.debug("merge({})", (Object[]) documents);
+        LOG.debug("merge called for {} document(s)", documents == null ? 0 : documents.length);
         MergeDocumentUtils.validateDocuments(documents);
 
         // Use the first document as the base for the merge
@@ -71,7 +71,8 @@ public abstract class AbstractXmlMergeUtils extends AbstractXmlUtils {
 
     private void mergeDocument(Document baseDocument, List<Node> nodesToMerge, Document... documents)
         throws IOException, XPathExpressionException {
-        LOG.debug("mergeDocument({},{},{})", baseDocument, nodesToMerge, documents);
+        LOG.debug("mergeDocument called for {} document node(s)",
+            documents == null ? 0 : documents.length);
         String[] listRootNodes = MergeListUtils.getListRootNodes(this.getClass());
 
         // replace the blank courtlists with the new court list

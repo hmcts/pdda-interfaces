@@ -134,7 +134,7 @@ public abstract class AbstractCppToPublicDisplay extends AbstractCppToPublicDisp
      */
     protected void populateData(PublicDisplayValue value, Element caseNode)
         throws XPathExpressionException {
-        LOG.debug("populateData({},{})", value, caseNode);
+        LOG.debug("populateData called for case XML node");
         String movedFromCourtRoomName = getXPath().evaluate(XPATH_MOVEDFROMCOURTROOM, caseNode);
         if (!EMPTY_STRING.equals(movedFromCourtRoomName)) {
             value.setMovedFromCourtRoomName(movedFromCourtRoomName);

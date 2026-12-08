@@ -78,7 +78,7 @@ public abstract class DisplayDocumentCompiledRendererDelegate
             event = value.getEvent();
             defendantNames = new ArrayList<>();
             defendantNames.add(value.getDefendantName());
-            LOG.debug("Event: " + event);
+            LOG.debug("Event processed");
         }
 
         // Process event

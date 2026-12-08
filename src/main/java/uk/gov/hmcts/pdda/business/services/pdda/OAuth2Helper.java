@@ -163,7 +163,7 @@ public class OAuth2Helper implements Serializable {
             Integer statusCode = httpResponse.statusCode();
             LOG.info("Response status code: {}", statusCode);
             String response = httpResponse.body().toString();
-            LOG.debug("Response: {}", response);
+            LOG.debug("Request response received");
             return response;
         } catch (IOException | InterruptedException | RuntimeException exception) {
             LOG.error("Error in sendAuthenticationRequest(): {}", exception.getMessage());

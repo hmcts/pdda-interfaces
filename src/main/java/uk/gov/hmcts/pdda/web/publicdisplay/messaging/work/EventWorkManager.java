@@ -46,7 +46,7 @@ public class EventWorkManager extends Thread {
         super();
         this.eventStore = eventStore;
         this.threadPool = threadPool;
-        log.debug("Event store: {}", eventStore);
+        log.debug("Event store initialised");
     }
 
     /**
@@ -75,9 +75,9 @@ public class EventWorkManager extends Thread {
     public void runOnce() {
         PublicDisplayEvent event = eventStore.popEvent();
         if (event != null) {
-            log.debug("Event received: {}", event);
+            log.debug("Event received: type={}", event.getEventType());
             threadPool.scheduleWork(new EventWork(event));
-            log.debug("Event processed: {}", event);
+            log.debug("Event processed: type={}", event.getEventType());
         } else {
             // No event received, back off a bit to avoid tight loop
             try {

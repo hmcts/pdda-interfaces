@@ -73,9 +73,9 @@ public final class EventXmlNodeHelper {
 
             for (int i = 0; i < nodes.getLength(); i++) {
                 LOG.debug("Node name: " + node.getNodeName());
-                LOG.debug("Node value: " + node.getNodeValue());
+                LOG.debug("Node value present: {}", node.getNodeValue() != null);
                 LOG.debug("Child Node name: " + nodes.item(i).getNodeName());
-                LOG.debug("Child Node value: " + nodes.item(i).getNodeValue());
+                LOG.debug("Child node value present: {}", nodes.item(i).getNodeValue() != null);
                 LOG.debug("Child Node type: " + nodes.item(i).getNodeType());
 
                 if (nodes.item(i).getNodeType() != Node.TEXT_NODE) {
@@ -110,12 +110,12 @@ public final class EventXmlNodeHelper {
             for (int i = 0; i < nodes.getLength(); i++) {
                 if (nodes.item(i).getNodeType() == Node.TEXT_NODE) {
                     LOG.debug("nodes.item(i).getNodeType(): " + nodes.item(i).getNodeType());
-                    LOG.debug("Appending Leaf Value: " + nodes.item(i).getNodeValue());
+                    LOG.debug("Appending leaf value");
                     buffer.append(nodes.item(i).getNodeValue());
                 }
             }
             value = buffer.toString().trim();
-            LOG.debug("Leaf Value: " + value);
+            LOG.debug("Leaf value processed");
         } else {
             // THIS SHOULD NEVER BE THE CASE
             if (node.getNodeType() == Node.TEXT_NODE) {

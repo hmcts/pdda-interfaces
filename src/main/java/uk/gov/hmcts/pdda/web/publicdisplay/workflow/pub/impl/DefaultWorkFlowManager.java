@@ -48,7 +48,7 @@ public class DefaultWorkFlowManager extends WorkFlowManager {
      */
     @Override
     protected WorkFlow[] getWorkFlowsForEvent(PublicDisplayEvent event) {
-        log.debug("getWorkFlowsForEvent: {}", event);
+        log.debug("getWorkFlowsForEvent: type={}", event.getEventType());
         
         if (event instanceof ConfigurationChangeEvent) {
             return new WorkFlow[] {

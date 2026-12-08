@@ -175,8 +175,7 @@ public abstract class PublicDisplayQuery extends PublicDisplayQueryRepo {
 
     protected void populateData(PublicDisplayValue result, Integer courtSiteId, Integer courtRoomId,
         Integer movedFromCourtRoomId, LocalDateTime notBeforeTime) {
-        LOG.debug("populateData({},{},{},{},{})", result, courtSiteId, courtRoomId,
-            movedFromCourtRoomId, notBeforeTime);
+        LOG.debug("populateData for courtSiteId={}, courtRoomId={}", courtSiteId, courtRoomId);
         // Set not before time
         result.setNotBeforeTime(notBeforeTime);
         LOG.debug("Not before time set to: {}", notBeforeTime);

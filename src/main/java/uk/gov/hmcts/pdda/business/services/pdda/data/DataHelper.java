@@ -127,13 +127,11 @@ public class DataHelper extends FinderHelper {
 
     public Optional<XhbRefJudgeDao> validateJudge(final Integer courtId,
         final String judgeTitle, final String judgeFirstname, final String judgeSurname) {
-        LOG.debug("validateJudge(), courtId:{}, judgeTitle:{}, "
-            + "judgeFirstname:{}, judgeSurname:{}", courtId, judgeTitle, judgeFirstname, judgeSurname);
+        LOG.debug("validateJudge(), courtId={}", courtId);
         Optional<XhbRefJudgeDao> result =
             findJudge(courtId, judgeFirstname, judgeSurname);
         if (result.isEmpty()) {
-            LOG.debug("Creating new XhbRefJudge for courtId:{}, judgeTitle:{}, judgeFirstname:{}, judgeSurname:{}",
-                courtId, judgeTitle, judgeFirstname, judgeSurname);
+            LOG.debug("Creating new XhbRefJudge for courtId={}", courtId);
             result = createRefJudge(courtId, judgeTitle, judgeFirstname, judgeSurname);
         }
         return result;
@@ -155,15 +153,11 @@ public class DataHelper extends FinderHelper {
     public Optional<XhbDefendantDao> validateDefendant(final Integer courtId,
         final String firstName, final String middleName, final String surname, final Integer gender,
         final LocalDateTime dateOfBirth, final String publicDisplayHide) {
-        LOG.debug("validateDefendant(), courtId:{}, firstName:{}, middleName:{}, "
-            + "surname:{}, gender:{}, dateOfBirth:{}, publicDisplayHide:{}",
-            courtId, firstName, middleName, surname, gender, dateOfBirth, publicDisplayHide);
+        LOG.debug("validateDefendant(), courtId={}", courtId);
         Optional<XhbDefendantDao> result =
             findDefendant(courtId, firstName, middleName, surname, gender, dateOfBirth);
         if (result.isEmpty()) {
-            LOG.debug("Creating new XhbDefendant for courtId:{}, firstName:{}, middleName:{}, surname:{}, "
-                + "gender:{}, dateOfBirth:{}, publicDisplayHide:{}",
-                courtId, firstName, middleName, surname, gender, dateOfBirth, publicDisplayHide);
+            LOG.debug("Creating new XhbDefendant for courtId={}", courtId);
             result = createDefendant(courtId, firstName, middleName, surname, gender, dateOfBirth,
                 publicDisplayHide);
         }

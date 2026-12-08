@@ -130,8 +130,7 @@ public class SftpService extends XhibitPddaHelper {
             ssh.connect(sftpConfig.getHost(), sftpConfig.getPort());
 
             // Do the authentication based on the configuration; CP first, then XHIBIT
-            LOG.debug("About to authenticate with CP credentials: {} and {}",
-                sftpConfig.getCpUsername(), sftpConfig.getCpPassword());
+            LOG.debug("About to authenticate with CP credentials");
             ssh.authPassword(sftpConfig.getCpUsername(), sftpConfig.getCpPassword());
 
             sftpConfig.setSshClient(ssh);
@@ -601,15 +600,12 @@ public class SftpService extends XhibitPddaHelper {
             Integer caseNumber = courtLogViewValue.getCaseNumber();
 
             if (courtRoomIdentifier != null) {
-                LOG.debug("CourtRoomIdentifier found for event: {}, {}", event,
-                    courtRoomIdentifier);
+                LOG.debug("CourtRoomIdentifier found for CaseStatusEvent");
                 // Check fields are present
                 if (caseType != null && caseNumber != null
                     && courtRoomIdentifier.getCourtId() != null
                     && courtRoomIdentifier.getCourtRoomId() != null) {
-                    LOG.debug("All fields present for CaseStatusEvent: {}, {}, {}, {}", caseType,
-                        caseNumber, courtRoomIdentifier.getCourtId(),
-                        courtRoomIdentifier.getCourtRoomId());
+                    LOG.debug("All required fields present for CaseStatusEvent");
 
                     // Drill down to the scheduledHearingDao record
                     XhbScheduledHearingDao scheduledHearingDao =
@@ -1287,7 +1283,7 @@ public class SftpService extends XhibitPddaHelper {
             } else { // must be a list
                 try {
                     String crestCourtId = getFilenamePart(filename, 4);
-                    LOG.debug("getCourtId({},{})", filename, event);
+                    LOG.debug("getCourtId() from filename");
                     return getCourtIdFromCrestCourtId(crestCourtId);
                 } catch (NumberFormatException e) {
                     LOG.debug("Invalid crestCourtId in filename {}", filename);
@@ -1393,7 +1389,7 @@ public class SftpService extends XhibitPddaHelper {
 
         @Override
         public Integer getCourtId(String filename, PublicDisplayEvent event) {
-            LOG.debug("getCourtId({},{})", filename, event);
+            LOG.debug("getCourtId() from filename");
             String crestCourtId = getCrestCourtId(filename);
             return getCourtIdFromCrestCourtId(crestCourtId);
         }

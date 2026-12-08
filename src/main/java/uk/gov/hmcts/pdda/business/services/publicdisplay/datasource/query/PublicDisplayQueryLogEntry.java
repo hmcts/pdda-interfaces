@@ -58,7 +58,7 @@ public class PublicDisplayQueryLogEntry extends AbstractControllerBean {
     }
 
     protected void populateEventData(PublicDisplayValue result, Integer caseId) {
-        LOG.debug("populateEventData({},{})", result, caseId);
+        LOG.debug("populateEventData for caseId={}", caseId);
         List<XhbCourtLogEntryDao> courtLogEntryDaos =
             getXhbCourtLogEntryRepository().findByCaseIdSafe(caseId);
         if (!courtLogEntryDaos.isEmpty()) {
