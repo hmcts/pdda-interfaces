@@ -74,7 +74,7 @@ public final class RulesEngine {
     public DocumentsForEvent getDisplayDocumentTypesForEvent(
         PublicDisplayEvent publicDisplayEvent) {
         DocumentsForEvent docForEvent = new DocumentsForEvent();
-        LOG.debug("getDisplayDocumentTypesForEvent({})", publicDisplayEvent);
+        LOG.debug("getDisplayDocumentTypesForEvent: type={}", publicDisplayEvent.getEventType());
 
         // for event type look up documents
         ConditionalDocument[] conditionalDocuments =

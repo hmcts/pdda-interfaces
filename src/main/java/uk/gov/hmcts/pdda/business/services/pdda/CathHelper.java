@@ -201,7 +201,7 @@ public class CathHelper {
             courtelJson.setJson(mapper.writeValueAsString(xhbCourtelListDao));
             return courtelJson.getJson();
         } catch (JsonProcessingException e) {
-            LOG.error("Error creating JSON String for {} object.", xhbCourtelListDao);
+            LOG.error("Error creating JSON string for court list");
         }
         return EMPTY_STRING;
     }
@@ -213,8 +213,8 @@ public class CathHelper {
         // Post the json to CaTH
         String errorMessage = postJsonToCath(courtelJson, document);
         if (!EMPTY_STRING.equals(errorMessage)) {
-            LOG.error("Error sending Json: {}", courtelJson.getJson());
-            LOG.error("Error from CaTH: {}", errorMessage);
+            LOG.error("Error sending JSON to CaTH");
+            LOG.error("Error returned from CaTH");
         }
     }
 
@@ -247,7 +247,7 @@ public class CathHelper {
             Integer statusCode = httpResponse.statusCode();
             LOG.info("Response status code: {}", statusCode);
             String response = httpResponse.body().toString();
-            LOG.debug("Response: {}", response);
+            LOG.debug("CaTH response received");
             // Update field with response
             updateDocumentHttpResponse(document, statusCode + " - " + response);
         } catch (IOException | InterruptedException | RuntimeException exception) {
@@ -403,7 +403,7 @@ public class CathHelper {
     private CourtelJson populateJsonObject(CourtelJson jsonObject,
         XhbXmlDocumentDao xhbXmlDocumentDao, XhbCourtDao xhbCourtDao, String listType) {
         
-        LOG.info("Populating Json object for: {}", xhbXmlDocumentDao.getDocumentTitle());
+        LOG.info("Populating JSON object");
         // Populate type specific fields
         if (jsonObject instanceof ListJson listJson) {
             listJson.setListType(ListType.fromString(listType));
@@ -446,7 +446,7 @@ public class CathHelper {
         // Populate shared fields
         jsonObject.setCrestCourtId(xhbCourtDao.getCrestCourtId());
         
-        LOG.info("Json object populated for: {}", jsonObject.getDocumentName());
+        LOG.info("JSON object populated");
         
         return jsonObject;
     }
@@ -455,12 +455,11 @@ public class CathHelper {
         // Check if this Webpage record has already been through this process
         if (xhbXmlDocumentDao.getDocumentTitle().contains("(")) {
             // Existing Webpage document - already has a webpage name appended
-            LOG.info("Processing Webpage document: {}", xhbXmlDocumentDao.getDocumentTitle());
+            LOG.info("Processing webpage document");
             return false;
         }
         
-        LOG.info("Processing Webpage document title and any satellites for: {}",
-            xhbXmlDocumentDao.getDocumentTitle());
+        LOG.info("Processing webpage document title and satellite courts");
         
         // New Webpage document - Check if there are satellite courts for this court
         Optional<XhbCourtDao> mainCourt = getXhbCourtRepository().findByIdSafe(

@@ -149,8 +149,8 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
      */
     private Collection<Element> addCollectionToXmlDoc(Document doc, Collection<?> xmlToConvert,
         String tag) {
-        String methodName = "addCollectionToXMLDoc() - {}{}{}{}";
-        LOG.debug(methodName, " called :: collection: ", xmlToConvert, " tag: ", tag);
+        String methodName = "addCollectionToXMLDoc()";
+        LOG.debug("{} called for tag={}", methodName, tag);
         List<Element> array = new ArrayList<>();
 
         Iterator<?> it = xmlToConvert.iterator();
@@ -206,13 +206,13 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
                     node.appendChild((Element) it.next());
                 }
             } else {
-                LOG.debug("{} Adding element: {} value: {}", methodName, key, obj);
+                LOG.debug("{} Adding element: {}", methodName, key);
                 element = doc.createElement(key);
                 if (obj != null) {
                     String value = obj.toString();
                     LOG.debug("value does not equal null has no length");
                     element.appendChild(doc.createTextNode(String.valueOf(value)));
-                    LOG.debug("{} Tag added, name: {}, value: {}", methodName, key, value);
+                    LOG.debug("{} Tag added, name: {}", methodName, key);
                 }
                 node.appendChild(element);
             }
@@ -233,7 +233,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
         Document xml;
 
         try {
-            LOG.debug("createDocFromString({})", xmlContent);
+            LOG.debug("createDocFromString() called");
             xml = DocumentUtils.createInputDocument(xmlContent);
         } catch (ParserConfigurationException | FactoryConfigurationError | IOException
             | SAXException exception) {
@@ -257,8 +257,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
      */
     @Override
     public String getXpathValueFromXmlString(String xmlString, String xpath) {
-        LOG.debug("getXpathValueFromXpathString() start with xmlString = {}{}{}", xmlString, 
-            " and xpath = ", xpath);
+        LOG.debug("getXpathValueFromXpathString() started");
         // check parameters we're going to use
         if (xmlString == null || xpath == null) {
             throw new IllegalArgumentException(
@@ -267,7 +266,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
         }
 
         try {
-            LOG.debug("getXpathValueFromXmlString({},{})", xmlString, xpath);
+            LOG.debug("getXpathValueFromXmlString() evaluating XPath");
             // First turn the string XML into a DOM
             Document eventDocument = DocumentUtils.createInputDocument(xmlString);
 
@@ -326,8 +325,8 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
      */
     @SuppressWarnings("unchecked")
     public String generateXmlFromPropSet(Map<String, Object> xmlToConvert, String tag) {
-        String methodName = "generateXMLFromPropSet() - {}{}{}{}";
-        LOG.debug(methodName, "called :: tag: ", tag, " Map: ", xmlToConvert);
+        String methodName = "generateXMLFromPropSet()";
+        LOG.debug("{} called for tag={}", methodName, tag);
 
         Document doc;
 
@@ -369,10 +368,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
         this.transform(source, result, null, null, false);
 
         String xmlout = write.toString();
-        if (LOG.isDebugEnabled()) {
-            String methodNameTwo = "getStringXML() - {}{}";
-            LOG.debug(methodNameTwo, "exited :: xmlout: ", xmlout);
-        }
+        LOG.debug("getStringXML() exited");
         return xmlout;
     }
 
@@ -389,7 +385,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
         for (Map.Entry<String, ?> entry : xmlToConvert.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
-            LOG.debug("processing key={}, value={}", key, value);
+            LOG.debug("processing key={}", key);
 
             if (value instanceof Map<?, ?> nestedMap) {
                 // Safe cast assumes keys are strings; adjust if your data differs
@@ -408,7 +404,7 @@ public class XmlServicesImpl extends AbstractXmlUtils implements XmlServices {
                 Element element = doc.createElement(key);
                 if (value != null) {
                     element.appendChild(doc.createTextNode(String.valueOf(value)));
-                    LOG.debug("added element key={}, text={}", key, value);
+                    LOG.debug("added element key={}", key);
                 }
                 node.appendChild(element);
             }

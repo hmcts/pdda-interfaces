@@ -155,15 +155,11 @@ public class DataHelper extends FinderHelper {
     public Optional<XhbDefendantDao> validateDefendant(final Integer courtId,
         final String firstName, final String middleName, final String surname, final Integer gender,
         final LocalDateTime dateOfBirth, final String publicDisplayHide) {
-        LOG.debug("validateDefendant(), courtId:{}, firstName:{}, middleName:{}, "
-            + "surname:{}, gender:{}, dateOfBirth:{}, publicDisplayHide:{}",
-            courtId, firstName, middleName, surname, gender, dateOfBirth, publicDisplayHide);
+        LOG.debug("validateDefendant(), courtId={}", courtId);
         Optional<XhbDefendantDao> result =
             findDefendant(courtId, firstName, middleName, surname, gender, dateOfBirth);
         if (result.isEmpty()) {
-            LOG.debug("Creating new XhbDefendant for courtId:{}, firstName:{}, middleName:{}, surname:{}, "
-                + "gender:{}, dateOfBirth:{}, publicDisplayHide:{}",
-                courtId, firstName, middleName, surname, gender, dateOfBirth, publicDisplayHide);
+            LOG.debug("Creating new XhbDefendant for courtId={}", courtId);
             result = createDefendant(courtId, firstName, middleName, surname, gender, dateOfBirth,
                 publicDisplayHide);
         }

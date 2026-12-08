@@ -87,14 +87,13 @@ public abstract class AbstractRepository<T extends AbstractDao> {
     public void save(T dao) {
         try (EntityManager localEntityManager = createEntityManager()) {
             try {
-                LOG.debug("save({})", dao);
+                LOG.debug("save() for DAO type {}", dao.getClass().getSimpleName());
                 localEntityManager.getTransaction().begin();
                 localEntityManager.merge(dao);
                 localEntityManager.getTransaction().commit();
             } catch (Exception e) {
                 LOG.error(ERROR, e.getMessage());
-                LOG.error("Stacktrace doing a database save; dao: {}: {}", dao,
-                    ExceptionUtils.getStackTrace(e));
+                LOG.error("Stacktrace doing a database save: {}", ExceptionUtils.getStackTrace(e));
                 if (localEntityManager != null && localEntityManager.getTransaction().isActive()) {
                     localEntityManager.getTransaction().rollback();
                 }
@@ -109,14 +108,13 @@ public abstract class AbstractRepository<T extends AbstractDao> {
     public void savePersist(T dao) {
         try (EntityManager localEntityManager = createEntityManager()) {
             try {
-                LOG.debug("savePersist({})", dao);
+                LOG.debug("savePersist() for DAO type {}", dao.getClass().getSimpleName());
                 localEntityManager.getTransaction().begin();
                 localEntityManager.persist(dao);
                 localEntityManager.getTransaction().commit();
             } catch (Exception e) {
                 LOG.error(ERROR, e.getMessage());
-                LOG.error("Stacktrace doing a database save; dao: {}: {}", dao,
-                    ExceptionUtils.getStackTrace(e));
+                LOG.error("Stacktrace doing a database save: {}", ExceptionUtils.getStackTrace(e));
                 if (localEntityManager != null && localEntityManager.getTransaction().isActive()) {
                     localEntityManager.getTransaction().rollback();
                 }
@@ -130,7 +128,7 @@ public abstract class AbstractRepository<T extends AbstractDao> {
      * @return dao
      */
     public Optional<T> update(T dao) {
-        LOG.debug("Attempting update for DAO: {}", dao);
+        LOG.debug("Attempting update for DAO type {}", dao.getClass().getSimpleName());
 
         try (EntityManager em = createEntityManager()) {
             EntityTransaction transaction = em.getTransaction();
@@ -143,7 +141,8 @@ public abstract class AbstractRepository<T extends AbstractDao> {
             return Optional.of(updatedDao);
 
         } catch (Exception e) {
-            LOG.error("Error during update for DAO {}: {}", dao, e.getMessage(), e);
+            LOG.error("Error during update for DAO type {}: {}", dao.getClass().getSimpleName(),
+                e.getMessage(), e);
             throw new IllegalStateException("Update failed for DAO: " + dao.getPrimaryKey(), e);
         }
     }

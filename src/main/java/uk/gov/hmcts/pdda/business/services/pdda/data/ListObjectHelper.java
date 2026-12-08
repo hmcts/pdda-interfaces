@@ -340,7 +340,7 @@ public class ListObjectHelper implements Serializable {
                     firstName = "";
                 }
             }
-            LOG.debug("Validating defendant with first name: {}, surname: {}", firstName, surname);
+            LOG.debug("Validating defendant");
             String publicDisplayHide = "N";
             if (nodesMap.get(ISMASKED) != null) {
                 publicDisplayHide = nodesMap.get(ISMASKED).toUpperCase().substring(0, 1);
@@ -353,7 +353,7 @@ public class ListObjectHelper implements Serializable {
             } else if (FEMALE.equalsIgnoreCase(genderAsString)) {
                 gender = 2;
             }
-            LOG.debug("Gender: {}", genderAsString);
+            LOG.debug("Gender parsed");
             String dateOfBirthAsString = nodesMap.get(DATEOFBIRTH1);
             if (dateOfBirthAsString == null || dateOfBirthAsString.isEmpty()) {
                 // try and get it from the DateOfBirth node
@@ -366,12 +366,12 @@ public class ListObjectHelper implements Serializable {
             }
             LocalDateTime dateOfBirth =
                 parseDateTime(dateOfBirthAsString, DateTimeFormatter.ISO_DATE);
-            LOG.debug("Date of birth: {}", dateOfBirthAsString);
+            LOG.debug("Date of birth parsed");
             if (firstName != null && surname != null) {
-                LOG.debug("First name: {}, Surname: {}", firstName, surname);
+                LOG.debug("Defendant name fields present");
                 Integer courtId = xhbCourtSiteDao.get().getCourtId();
                 String middleName = nodesMap.get(FIRSTNAME + ".2");
-                LOG.debug("CourtId {}, Middle name: {}", courtId, middleName);
+                LOG.debug("Defendant validation for courtId={}", courtId);
                 return dataHelper.validateDefendant(courtId, firstName, middleName, surname, gender,
                     dateOfBirth, publicDisplayHide);
             }

@@ -37,10 +37,10 @@ class CourtLogMarshaller {
         private void put(String nodeName, Object nodeValue) {
             Objects.requireNonNull(nodeName, "nodeName");
 
-            LOG.debug("put: nodeName={}, nodeValue={}", nodeName, nodeValue);
+            LOG.debug("put: nodeName={}", nodeName);
 
             Object current = nodeAsMap.get(nodeName);
-            LOG.debug("put: currentValue={}", current);
+            LOG.debug("put: existing value present={}", current != null);
 
             if (current == null) {
                 // First value for this key
@@ -75,7 +75,7 @@ class CourtLogMarshaller {
     }
 
     public Map<String, Object> unmarshall(String xml) {
-        LOG.debug("unmarshall() - entry - xml : {}", xml);
+        LOG.debug("unmarshall() - entry");
 
         Document doc = CourtLogXmlHelper.createDocument(xml);
         Map<String, Object> props = unmarshallNode(doc.getDocumentElement()).getUnmarshalledNode();

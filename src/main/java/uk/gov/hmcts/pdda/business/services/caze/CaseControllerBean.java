@@ -135,7 +135,7 @@ public class CaseControllerBean extends AbstractControllerBean {
                 }
                 scheduledHearingValue.setScheduledHearingDate(schedHearingDate);
 
-                LOG.debug("adding scheduled hearing value=" + scheduledHearingValue);
+                LOG.debug("adding scheduled hearing value");
                 scheduledHearingValues.add(scheduledHearingValue);
             }
         }

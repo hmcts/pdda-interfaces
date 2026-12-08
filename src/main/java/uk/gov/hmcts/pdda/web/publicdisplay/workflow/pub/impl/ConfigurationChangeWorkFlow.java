@@ -35,10 +35,10 @@ public class ConfigurationChangeWorkFlow extends AbstractBasicWorkFlow {
      */
     public ConfigurationChangeWorkFlow(WorkFlowContext context, ConfigurationChangeEvent event) {
         super(context);
-        log.debug("ConfigurationChangeWorkFlow created with event: {}", event);
+        log.debug("ConfigurationChangeWorkFlow created");
 
         CourtConfigurationChange change = event.getChange();
-        log.debug("Configuration change: {}", change);
+        log.debug("Configuration change received for courtId={}", change.getCourtId());
 
         // Pass the event to the configuration to establish the exact
         // display documents and rotation sets to be re-rendered.

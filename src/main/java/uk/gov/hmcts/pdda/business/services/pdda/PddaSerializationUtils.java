@@ -24,7 +24,7 @@ public final class PddaSerializationUtils {
     }
 
     public static byte[] serializePublicEvent(PublicDisplayEvent event) {
-        LOG.debug("Serializing event: {}", event);
+        LOG.debug("Serializing event: type={}", event.getEventType());
         return SerializationUtils.serialize(event);
     }
 
@@ -124,12 +124,12 @@ public final class PddaSerializationUtils {
 
 
     public static String encodePublicEvent(byte[] event) {
-        LOG.debug("Encoding event: {}", event);
+        LOG.debug("Encoding event bytes");
         return new String(Base64.getEncoder().encode(event));
     }
 
     public static byte[] decodePublicEvent(String encodedEvent) {
-        LOG.debug("Decoding event: {}", encodedEvent);
+        LOG.debug("Decoding event bytes");
         return Base64.getDecoder().decode(encodedEvent);
     }
 }

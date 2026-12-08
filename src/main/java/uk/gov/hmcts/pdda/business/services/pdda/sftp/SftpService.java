@@ -601,8 +601,7 @@ public class SftpService extends XhibitPddaHelper {
             Integer caseNumber = courtLogViewValue.getCaseNumber();
 
             if (courtRoomIdentifier != null) {
-                LOG.debug("CourtRoomIdentifier found for event: {}, {}", event,
-                    courtRoomIdentifier);
+                LOG.debug("CourtRoomIdentifier found for CaseStatusEvent");
                 // Check fields are present
                 if (caseType != null && caseNumber != null
                     && courtRoomIdentifier.getCourtId() != null
@@ -1287,7 +1286,7 @@ public class SftpService extends XhibitPddaHelper {
             } else { // must be a list
                 try {
                     String crestCourtId = getFilenamePart(filename, 4);
-                    LOG.debug("getCourtId({},{})", filename, event);
+                    LOG.debug("getCourtId() from filename");
                     return getCourtIdFromCrestCourtId(crestCourtId);
                 } catch (NumberFormatException e) {
                     LOG.debug("Invalid crestCourtId in filename {}", filename);
@@ -1393,7 +1392,7 @@ public class SftpService extends XhibitPddaHelper {
 
         @Override
         public Integer getCourtId(String filename, PublicDisplayEvent event) {
-            LOG.debug("getCourtId({},{})", filename, event);
+            LOG.debug("getCourtId() from filename");
             String crestCourtId = getCrestCourtId(filename);
             return getCourtIdFromCrestCourtId(crestCourtId);
         }

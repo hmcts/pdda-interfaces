@@ -66,7 +66,7 @@ public abstract class AbstractBasicWorkFlow implements WorkFlow {
      * @param renderChanges RenderChanges
      */
     public void setRenderChanges(RenderChanges renderChanges) {
-        log.debug("Setting renderChanges: {}", renderChanges);
+        log.debug("Setting renderChanges");
         this.renderChanges = renderChanges;
     }
 
@@ -76,7 +76,7 @@ public abstract class AbstractBasicWorkFlow implements WorkFlow {
      * @return renderChanges RenderChanges
      */
     public RenderChanges getRenderChanges() {
-        log.debug("Getting renderChanges: {}", renderChanges);
+        log.debug("Getting renderChanges");
         return renderChanges;
     }
 
@@ -104,7 +104,7 @@ public abstract class AbstractBasicWorkFlow implements WorkFlow {
 
      */
     protected void processDisplayDocumentChanges() {
-        log.debug("Method processDisplayDocumentChanges called with renderChanges: {}", renderChanges);
+        log.debug("Method processDisplayDocumentChanges called");
         createAll(renderChanges.getDocumentsToStartRendering());
         removeAll(renderChanges.getDocumentsToStopRendering());
     }
@@ -122,7 +122,7 @@ public abstract class AbstractBasicWorkFlow implements WorkFlow {
      *      null
      */
     protected void processRotationSetChanges() {
-        log.debug("Method processRotationSetChanges called with renderChanges: {}", renderChanges);
+        log.debug("Method processRotationSetChanges called");
         createAll(renderChanges.getDisplayRotationSetsToStartRendering());
         removeAll(renderChanges.getDisplayRotationSetsToStopRendering());
     }

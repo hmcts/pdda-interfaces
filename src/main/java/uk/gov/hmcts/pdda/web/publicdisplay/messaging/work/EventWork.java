@@ -49,7 +49,7 @@ public class EventWork implements Runnable {
         this.delay = delay;
         this.processingInstance = processingInstance;
 
-        log.debug("Event: {}", event);
+        log.debug("Event type: {}", event.getEventType());
         log.debug("Delay: {}", delay);
 
     }
@@ -62,7 +62,7 @@ public class EventWork implements Runnable {
         try {
             WorkFlowContext ctx = WorkFlowContext.newInstance();
             WorkFlowManager.getInstance(ctx).process(event);
-            log.debug("Event processed: {}", event);
+            log.debug("Event processed: type={}", event.getEventType());
 
             if (delay > 0) {
                 Thread.sleep(delay);

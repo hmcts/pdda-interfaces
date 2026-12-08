@@ -49,8 +49,8 @@ public final class CourtLogXmlHelper {
      * @return xml string
      */
     public static String getXml(CourtLogCrudValue courtLogCrudValue) {
-        String methodName = "getXML() - {}{}";
-        LOG.debug(methodName, "entry - value : {}", courtLogCrudValue);
+        String methodName = "getXML()";
+        LOG.debug("{} - entry", methodName);
 
         courtLogCrudValue.setProperty(CourtLogCrudValue.EVENT_TYPE, courtLogCrudValue.getEventType().toString());
         courtLogCrudValue.setProperty(CourtLogCrudValue.ENTRY_FREE_TEXT, courtLogCrudValue.getEntryFreeText());
@@ -61,7 +61,7 @@ public final class CourtLogXmlHelper {
         // Add no name space schema location to the generated xml...
         String schemaXml = addSchema(xml, courtLogCrudValue.getEventType());
 
-        LOG.debug(methodName, "Generated XML : {}", schemaXml);
+        LOG.debug("{} - generated XML", methodName);
 
         return schemaXml;
     }
@@ -73,7 +73,7 @@ public final class CourtLogXmlHelper {
      * @return xml with schema added
      */
     private static String addSchema(String xml, Integer eventType) {
-        LOG.debug("addSchema() - eventType = {}{}{}", eventType, "; xml = ", xml);
+        LOG.debug("addSchema() - eventType={}", eventType);
 
         final int start = xml.indexOf("<event>");
         String resultXml = xml;
@@ -101,7 +101,7 @@ public final class CourtLogXmlHelper {
     }
 
     public static Map<String, Object> getPropertySet(String xmlFragment) {
-        LOG.debug("getPropertySet() - entry - xml : {}", xmlFragment);
+        LOG.debug("getPropertySet() - entry");
 
         // Generate multi-level hash map from xml
         CourtLogMarshaller marshaller = new CourtLogMarshaller();
@@ -112,7 +112,7 @@ public final class CourtLogXmlHelper {
         Iterator<String> keys = propertyMap.keySet().iterator();
         while (keys.hasNext()) {
             String key = keys.next();
-            LOG.debug("getPropertySet() - key : {}{}{}", key, ", value : ", propertyMap.get(key));
+            LOG.debug("getPropertySet() - key={}", key);
         }
         return propertyMap;
     }

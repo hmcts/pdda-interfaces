@@ -157,7 +157,7 @@ public class CreationHelper implements Serializable {
      */
     public Optional<XhbRefJudgeDao> createRefJudge(final Integer courtId,
         final String judgeTitle, final String judgeFirstname, final String judgeSurname) {
-        LOG.info("createRefJudge({},{},{},{})", courtId, judgeTitle, judgeFirstname, judgeSurname);
+        LOG.info("createRefJudge for courtId={}", courtId);
         XhbRefJudgeDao dao = new XhbRefJudgeDao();
         dao.setTitle(judgeTitle);
         dao.setFirstname(judgeFirstname);
@@ -211,7 +211,7 @@ public class CreationHelper implements Serializable {
     public Optional<XhbDefendantDao> createDefendant(final Integer courtId, final String firstName,
         final String middleName, final String surname, final Integer gender,
         final LocalDateTime dateOfBirth, final String publicDisplayHide) {
-        LOG.info("createDefendant({},{},{})", firstName, middleName, surname);
+        LOG.info("createDefendant for courtId={}", courtId);
         XhbDefendantDao dao = new XhbDefendantDao();
         dao.setFirstName(firstName);
         dao.setMiddleName(middleName);
