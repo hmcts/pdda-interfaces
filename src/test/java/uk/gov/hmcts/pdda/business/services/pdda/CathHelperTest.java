@@ -5,6 +5,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
@@ -40,6 +41,8 @@ import javax.xml.transform.TransformerException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -68,6 +71,7 @@ class CathHelperTest {
     private static final String NOTNULL = "Result is null";
     private static final String TRUE = "Result is False";
     private static final String CATH = "CATH";
+    private static final String CATH_AI = "CATH AI";
 
     @Mock
     private BlobHelper mockBlobHelper;
@@ -109,6 +113,9 @@ class CathHelperTest {
 
         XhbConfigPropDao cathAiSwitcher =
             DummyServicesUtil.getXhbConfigPropDao("CATH_AI_SWITCHER", "0");
+        Mockito.when(mockXhbXmlDocumentRepository.getEntityManager()).thenReturn(mockEntityManager);
+        Mockito.when(mockXhbClobRepository.getEntityManager()).thenReturn(mockEntityManager);
+        Mockito.when(mockXhbCourtRepository.getEntityManager()).thenReturn(mockEntityManager);
         Mockito.when(mockXhbConfigPropRepository.getEntityManager()).thenReturn(mockEntityManager);
         Mockito.when(mockEntityManager.isOpen()).thenReturn(true);
         Mockito.when(mockXhbConfigPropRepository.findByPropertyNameSafe("CATH_AI_SWITCHER"))
@@ -460,6 +467,7 @@ class CathHelperTest {
         // Setup
         List<XhbXmlDocumentDao> xhbXmlDocumentDaoList = new ArrayList<>();
         XhbXmlDocumentDao xhbXmlDocumentDao = DummyFormattingUtil.getXhbXmlDocumentDao();
+        xhbXmlDocumentDao.setEndpoint(EMPTY_STRING);
         xhbXmlDocumentDaoList.add(xhbXmlDocumentDao);
         
         // Ensure the entity managers are set
@@ -482,5 +490,86 @@ class CathHelperTest {
         classUnderTest.updateAndSend(xhbXmlDocumentDaoList, "F1");
         
         assertTrue(result, TRUE);
+        assertEquals(CATH, xhbXmlDocumentDao.getEndpoint(), EQUALS);
+    }
+
+    @Test
+    void testInitialiseEndpointCathAi() throws TransformerException, IOException {
+        XhbXmlDocumentDao document = DummyFormattingUtil.getXhbXmlDocumentDao();
+        setCathAiSwitcher("1");
+        setupEndpointTest(document);
+
+        classUnderTest.updateAndSend(List.of(document), "F1");
+
+        assertEquals(CATH_AI, document.getEndpoint(), EQUALS);
+        Mockito.verify(mockXhbXmlDocumentRepository, Mockito.never())
+            .save(Mockito.any(XhbXmlDocumentDao.class));
+    }
+
+    @Test
+    void testInitialiseEndpointBothCreatesCathAiCopy() throws TransformerException, IOException {
+        XhbXmlDocumentDao document = DummyFormattingUtil.getXhbXmlDocumentDao();
+        setCathAiSwitcher("2");
+        setupEndpointTest(document);
+        ArgumentCaptor<XhbXmlDocumentDao> documentCaptor =
+            ArgumentCaptor.forClass(XhbXmlDocumentDao.class);
+
+        classUnderTest.updateAndSend(List.of(document), "F1");
+
+        Mockito.verify(mockXhbXmlDocumentRepository).save(documentCaptor.capture());
+        XhbXmlDocumentDao cathAiCopy = documentCaptor.getValue();
+        assertNotSame(document, cathAiCopy);
+        assertNull(cathAiCopy.getXmlDocumentId());
+        assertEquals(document.getDateCreated(), cathAiCopy.getDateCreated(), EQUALS);
+        assertEquals(document.getDocumentTitle(), cathAiCopy.getDocumentTitle(), EQUALS);
+        assertEquals(document.getXmlDocumentClobId(), cathAiCopy.getXmlDocumentClobId(), EQUALS);
+        assertEquals("ND", cathAiCopy.getStatus(), EQUALS);
+        assertEquals(document.getDocumentType(), cathAiCopy.getDocumentType(), EQUALS);
+        assertEquals(document.getExpiryDate(), cathAiCopy.getExpiryDate(), EQUALS);
+        assertEquals(document.getCourtId(), cathAiCopy.getCourtId(), EQUALS);
+        assertEquals(CATH_AI, cathAiCopy.getEndpoint(), EQUALS);
+        assertEquals(CATH, document.getEndpoint(), EQUALS);
+    }
+
+    @Test
+    void testInitialiseEndpointAlreadySet() throws TransformerException, IOException {
+        XhbXmlDocumentDao document = DummyFormattingUtil.getXhbXmlDocumentDao();
+        document.setEndpoint(CATH_AI);
+        setCathAiSwitcher("2");
+        setupEndpointTest(document);
+
+        classUnderTest.updateAndSend(List.of(document), "F1");
+
+        assertEquals(CATH_AI, document.getEndpoint(), EQUALS);
+        Mockito.verify(mockXhbXmlDocumentRepository, Mockito.never())
+            .save(Mockito.any(XhbXmlDocumentDao.class));
+    }
+
+    @Test
+    void testInitialiseEndpointInvalidSwitcherLeavesEndpointUnset()
+        throws TransformerException, IOException {
+        XhbXmlDocumentDao document = DummyFormattingUtil.getXhbXmlDocumentDao();
+        setCathAiSwitcher("3");
+        setupEndpointTest(document);
+
+        classUnderTest.updateAndSend(List.of(document), "F1");
+
+        assertNull(document.getEndpoint());
+        Mockito.verify(mockXhbXmlDocumentRepository, Mockito.never())
+            .save(Mockito.any(XhbXmlDocumentDao.class));
+    }
+
+    private void setCathAiSwitcher(String value) {
+        XhbConfigPropDao cathAiSwitcher =
+            DummyServicesUtil.getXhbConfigPropDao("CATH_AI_SWITCHER", value);
+        Mockito.when(mockXhbConfigPropRepository.findByPropertyNameSafe("CATH_AI_SWITCHER"))
+            .thenReturn(List.of(cathAiSwitcher));
+    }
+
+    private void setupEndpointTest(XhbXmlDocumentDao document) {
+        Mockito.when(mockXhbXmlDocumentRepository.findByIdSafe(document.getXmlDocumentId()))
+            .thenReturn(Optional.of(document));
+        Mockito.when(mockXhbClobRepository.findByIdSafe(document.getXmlDocumentClobId()))
+            .thenReturn(Optional.empty());
     }
 }
