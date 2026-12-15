@@ -6,6 +6,7 @@ cath:
     oauth2:
       token-url: https://login.microsoftonline.com:443/${PDDA_AZURE_TENANT_ID:AAAAAAAAAAAAAAAA}/oauth2/v2.0/token
       health-endpoint-url: ${CATH_AZURE_HEALTH_ENDPOINT_URL:AAAAAAAAAAAAAAAA}
+      ai-endpoint-url: ${CATH_AI_AZURE_ENDPOINT_URL:AAAAAAAAAAAAAAAA}
     active-directory:
       credential:
         client-id: ${CATH_AZURE_CLIENT_ID:AAAAAAAAAAAAAAAA}

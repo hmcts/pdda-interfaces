@@ -27,6 +27,8 @@ java:
           alias: CATH_AZURE_AUTH_SCOPE
         - name: public-display-data-aggregator-authentication-cath-health-endpoint
           alias: CATH_AZURE_HEALTH_ENDPOINT_URL
+        - name: public-display-data-aggregator-authentication-cath-ai-endpoint
+          alias: CATH_AI_AZURE_ENDPOINT_URL
         - name: public-display-data-aggregator-authentication-clientID
           alias: PDDA_AZURE_CLIENT_ID
         - name: public-display-data-aggregator-authentication-clientSecret

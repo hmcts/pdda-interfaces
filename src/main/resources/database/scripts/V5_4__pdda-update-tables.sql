@@ -1,0 +1,4 @@
+SET client_encoding TO 'UTF8';
+
+ALTER TABLE XHB_XML_DOCUMENT
+ADD endpoint VARCHAR(10);

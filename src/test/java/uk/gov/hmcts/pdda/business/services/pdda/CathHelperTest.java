@@ -67,6 +67,7 @@ class CathHelperTest {
     private static final String EQUALS = "Result is not equal";
     private static final String NOTNULL = "Result is null";
     private static final String TRUE = "Result is False";
+    private static final String CATH = "CATH";
 
     @Mock
     private BlobHelper mockBlobHelper;
@@ -106,6 +107,15 @@ class CathHelperTest {
         Mockito.mockStatic(CathUtils.class);
         Mockito.mockStatic(HttpClient.class);
 
+        XhbConfigPropDao cathAiSwitcher =
+            DummyServicesUtil.getXhbConfigPropDao("CATH_AI_SWITCHER", "0");
+        Mockito.when(mockXhbConfigPropRepository.getEntityManager()).thenReturn(mockEntityManager);
+        Mockito.when(mockEntityManager.isOpen()).thenReturn(true);
+        Mockito.when(mockXhbConfigPropRepository.findByPropertyNameSafe("CATH_AI_SWITCHER"))
+            .thenReturn(List.of(cathAiSwitcher));
+        Mockito.when(mockXhbXmlDocumentRepository.update(Mockito.any(XhbXmlDocumentDao.class)))
+            .thenAnswer(invocation -> Optional.of(invocation.getArgument(0)));
+
         classUnderTest = new CathHelper(mockCathOAuth2Helper, mockEntityManager,
             mockXhbXmlDocumentRepository, mockXhbClobRepository, mockXhbCourtRepository,
             mockXhbConfigPropRepository);
@@ -142,8 +152,8 @@ class CathHelperTest {
             // Expects
             Mockito.when(mockCathOAuth2Helper.getAccessToken()).thenReturn("accessToken");
             Mockito.when(CathUtils.isApimEnabled()).thenReturn(true);
-            Mockito.when(CathUtils.getApimUri()).thenReturn(uri);
-            Mockito.when(CathUtils.getWebPageHttpPostRequest(uri, json)).thenReturn(mockHttpRequest);
+            Mockito.when(CathUtils.getApimUri(CATH)).thenReturn(uri);
+            Mockito.when(CathUtils.getListHttpPostRequest(uri, json)).thenReturn(mockHttpRequest);
 
             // Expects - HttpClient.newHttpClient()
             Mockito.when(HttpClient.newHttpClient()).thenReturn(mockHttpClient);
@@ -153,7 +163,9 @@ class CathHelperTest {
             Mockito.when(mockHttpResponse.body()).thenReturn("Body");
 
             // Run
-            classUnderTest.send(json, new XhbXmlDocumentDao());
+            XhbXmlDocumentDao document = new XhbXmlDocumentDao();
+            document.setEndpoint(CATH);
+            classUnderTest.send(json, document);
             result = true;
         } catch (Exception exception) {
             fail(exception.getMessage());
@@ -395,7 +407,7 @@ class CathHelperTest {
         Mockito.when(mockXhbXmlDocumentRepository.findByIdSafe(Mockito.isA(Integer.class)))
             .thenReturn(Optional.of(xhbXmlDocumentDao));
         
-        Mockito.when(mockXhbConfigPropRepository.findByPropertyNameSafe(Mockito.isA(String.class)))
+        Mockito.when(mockXhbConfigPropRepository.findByPropertyNameSafe("USE_ADVANCE_LIST_WORDING"))
             .thenReturn(List.of(xhbConfigPropDao));
         
         boolean result = true;

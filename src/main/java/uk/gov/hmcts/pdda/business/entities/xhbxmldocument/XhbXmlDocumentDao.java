@@ -83,6 +83,9 @@ public class XhbXmlDocumentDao extends AbstractDao implements Serializable {
     
     @Column(name = "HTTP_REQUEST_RESPONSE")
     private String httpRequestResponse;
+    
+    @Column(name = "ENDPOINT")
+    private String endpoint;
 
     public XhbXmlDocumentDao() {
         super();
@@ -104,6 +107,7 @@ public class XhbXmlDocumentDao extends AbstractDao implements Serializable {
         setCreatedBy(otherData.getCreatedBy());
         setVersion(otherData.getVersion());
         setHttpRequestResponse(otherData.getHttpRequestResponse());
+        setEndpoint(otherData.getEndpoint());
     }
 
     @Override
@@ -225,4 +229,11 @@ public class XhbXmlDocumentDao extends AbstractDao implements Serializable {
         this.httpRequestResponse = httpRequestResponse;
     }
     
+    public String getEndpoint() {
+        return endpoint;
+    }
+    
+    public void setEndpoint(String endpoint) {
+        this.endpoint = endpoint;
+    }
 }
