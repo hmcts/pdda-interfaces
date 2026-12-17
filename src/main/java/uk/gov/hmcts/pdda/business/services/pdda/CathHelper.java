@@ -300,7 +300,8 @@ public class CathHelper {
                     continue;
                 }
                 // CP Webpage
-                if (document.getDocumentTitle().contains("WebPage_")) {
+                if (document.getDocumentTitle().contains("WebPage_") 
+                    && (document.getEndpoint() == null || document.getEndpoint().isEmpty())) {
                     transformCpXmlWebPageIntoHtml(document);
                     document = refreshDocument(document);
                 }

@@ -244,7 +244,7 @@ class CathHelperTest {
         List<XhbXmlDocumentDao> xhbXmlDocumentDaoList = new ArrayList<>();
         XhbXmlDocumentDao xhbXmlDocumentDao = DummyFormattingUtil.getXhbXmlDocumentDao();
         xhbXmlDocumentDao.setDocumentType("IWP");
-        xhbXmlDocumentDao.setDocumentTitle("PDDA_XWP_171911_1_453_20251211101501 (manchestercrownsquare)");
+        xhbXmlDocumentDao.setDocumentTitle("WebPage_457_20251217132012_en (manchestercrownsquare)");
         xhbXmlDocumentDaoList.add(xhbXmlDocumentDao);
         
         String htmlString = 
@@ -534,6 +534,8 @@ class CathHelperTest {
     @Test
     void testInitialiseEndpointAlreadySet() throws TransformerException, IOException {
         XhbXmlDocumentDao document = DummyFormattingUtil.getXhbXmlDocumentDao();
+        document.setDocumentType("IWP");
+        document.setDocumentTitle("WebPage_457_20251217132012_en (manchestercrownsquare)");
         document.setEndpoint(CATH_AI);
         setCathAiSwitcher("2");
         setupEndpointTest(document);
