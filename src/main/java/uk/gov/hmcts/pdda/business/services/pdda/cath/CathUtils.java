@@ -55,6 +55,8 @@ public final class CathUtils {
 
     private static final String APIM_ENABLED = "apim.enabled";
     private static final String APIM_URL = "cath.azure.oauth2.health-endpoint-url";
+    private static final String APIM_AI_URL = "cath.azure.oauth2.ai-endpoint-url";
+    private static final String CATH_AI = "CATH AI";
     private static final String AUTHORIZATION = "Authorization";
     private static final String BEARER = "Bearer %s";
     private static final String CONTENT_TYPE = "Content-Type";
@@ -172,8 +174,9 @@ public final class CathUtils {
                 InitializationService.getInstance().getEnvironment().getProperty(APIM_ENABLED));
     }
 
-    public static String getApimUri() {
-        String apimUri = InitializationService.getInstance().getEnvironment().getProperty(APIM_URL);
+    public static String getApimUri(String endpoint) {
+        String urlToUse = CATH_AI.equals(endpoint) ? APIM_AI_URL : APIM_URL;
+        String apimUri = InitializationService.getInstance().getEnvironment().getProperty(urlToUse);
         return String.format(POST_URL, apimUri);
     }
 

@@ -80,6 +80,8 @@ class CathUtilsTest {
     private static final String SENSITIVITY_PUBLIC = "PUBLIC";
     private static final String TYPE_LIST = "LIST";
     private static final String TYPE_NON_LIST = "LCSU";
+    private static final String CATH = "CATH";
+    private static final String CATH_AI = "CATH AI";
     
     @Mock
     private Environment mockEnvironment;
@@ -198,11 +200,13 @@ class CathUtilsTest {
         Mockito.when(InitializationService.getInstance()).thenReturn(mockInitializationService);
         Mockito.when(mockInitializationService.getEnvironment()).thenReturn(mockEnvironment);
 
-        String expectedResult = "www.dummy/uri";
-        Mockito.when(mockEnvironment.getProperty(Mockito.isA(String.class)))
-            .thenReturn(expectedResult);
-        String result = CathUtils.getApimUri();
-        assertNotNull(result, NOTNULL);
+        Mockito.when(mockEnvironment.getProperty("cath.azure.oauth2.health-endpoint-url"))
+            .thenReturn("https://cath.example");
+        Mockito.when(mockEnvironment.getProperty("cath.azure.oauth2.ai-endpoint-url"))
+            .thenReturn("https://cath-ai.example");
+
+        assertEquals("https://cath.example/publication", CathUtils.getApimUri(CATH), EQUALS);
+        assertEquals("https://cath-ai.example/publication", CathUtils.getApimUri(CATH_AI), EQUALS);
     }
 
     @Test

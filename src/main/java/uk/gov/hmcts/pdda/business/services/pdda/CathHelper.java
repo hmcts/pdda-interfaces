@@ -89,6 +89,9 @@ public class CathHelper {
     private static final String FAILED_STATUS_THREE = "F3";
     private static final String EMPTY = "";
     private static final String USE_ADVANCE_LIST_WORDING = "USE_ADVANCE_LIST_WORDING";
+    private static final String CATH_AI_SWITCHER = "CATH_AI_SWITCHER";
+    private static final String CATH = "CATH";
+    private static final String CATH_AI = "CATH AI";
     
     private static final Map<String, String> VALID_LISTS = Map.of(
         "Daily List", "DL",
@@ -230,7 +233,7 @@ public class CathHelper {
     @SuppressWarnings("squid:S2142")
     protected String postJsonToCath(CourtelJson courtelJson, XhbXmlDocumentDao document) {
         LOG.debug("postJsonToCath()");
-        String cathUri = CathUtils.getApimUri();
+        String cathUri = CathUtils.getApimUri(document.getEndpoint());
         LOG.debug("cathUri - {}", cathUri);
         
         // Generate the HttpRequest based on the type of Document
@@ -283,6 +286,8 @@ public class CathHelper {
 
     public void updateAndSend(List<XhbXmlDocumentDao> documents, String failedStatus) 
         throws TransformerException, IOException {
+        // Get the CaTH AI Switcher value
+        int cathAiSwitcher = getCathAiSwitcher();
         for (XhbXmlDocumentDao document : documents) {
             updateDocumentStatus(document, IN_PROGRESS_STATUS);
             document = refreshDocument(document);
@@ -294,20 +299,26 @@ public class CathHelper {
                     // Continue to the next document so this one is picked up in the next task
                     continue;
                 }
-                // CP Webpage
-                if (document.getDocumentTitle().contains("WebPage_")) {
+                // CP Webpage & no endpoint assigned
+                if (document.getDocumentTitle().contains("WebPage_") 
+                    && (document.getEndpoint() == null || document.getEndpoint().isEmpty())) {
                     transformCpXmlWebPageIntoHtml(document);
                     document = refreshDocument(document);
                 }
             }
-            if (Boolean.TRUE.equals(sendToCath(document))) {
-                LOG.info("Sent successfully");
-                document = refreshDocument(document);
-                updateDocumentStatus(document, SUCCESSFUL_STATUS);
-            } else {
-                LOG.warn("Send failed");
-                document = refreshDocument(document);
-                updateDocumentStatus(document, failedStatus);
+            // Initialize the endpoint based on the CaTH switcher
+            document = initialiseEndpoint(cathAiSwitcher, document);
+            
+            if (document.getEndpoint() != null) {
+                if (Boolean.TRUE.equals(sendToCath(document))) {
+                    LOG.info("Sent successfully");
+                    document = refreshDocument(document);
+                    updateDocumentStatus(document, SUCCESSFUL_STATUS);
+                } else {
+                    LOG.warn("Send failed");
+                    document = refreshDocument(document);
+                    updateDocumentStatus(document, failedStatus);
+                }
             }
         }
     }
@@ -738,6 +749,56 @@ public class CathHelper {
             
             return outWriter.toString();
         }
+    }
+    
+    private XhbXmlDocumentDao createEndpointCopy(XhbXmlDocumentDao origionalDocument) {
+        // Create a new document with the same values as the original document
+        XhbXmlDocumentDao newDocument = new XhbXmlDocumentDao();
+        newDocument.setDateCreated(origionalDocument.getDateCreated());
+        newDocument.setDocumentTitle(origionalDocument.getDocumentTitle());
+        newDocument.setXmlDocumentClobId(origionalDocument.getXmlDocumentClobId());
+        newDocument.setStatus(NOT_PROCESSED_STATUS);
+        newDocument.setDocumentType(origionalDocument.getDocumentType());
+        newDocument.setExpiryDate(origionalDocument.getExpiryDate());
+        newDocument.setCourtId(origionalDocument.getCourtId());
+        newDocument.setEndpoint(CATH_AI);
+        return newDocument;
+    }
+    
+    private XhbXmlDocumentDao initialiseEndpoint(int cathAiSwitcher, XhbXmlDocumentDao origionalDocument) {
+        // First check if the document already has an endpoint set, if so return it as is
+        if (origionalDocument.getEndpoint() != null && !origionalDocument.getEndpoint().isEmpty()) {
+            return origionalDocument;
+        }
+        
+        switch (cathAiSwitcher) {
+            case 0:
+                // Set to CaTH only
+                origionalDocument.setEndpoint(CATH);
+                return getXhbXmlDocumentRepository().update(origionalDocument).get();
+            case 1:
+                // Set to CaTH AI only
+                origionalDocument.setEndpoint(CATH_AI);
+                return getXhbXmlDocumentRepository().update(origionalDocument).get();
+            case 2:
+                // Set to CaTH and update
+                origionalDocument.setEndpoint(CATH);
+                XhbXmlDocumentDao originalUpdatedDocument =
+                    getXhbXmlDocumentRepository().update(origionalDocument).get();
+                // Create a duplicate document set to CaTH AI and save
+                XhbXmlDocumentDao xmlDocumentDaoEndpointCopy = createEndpointCopy(origionalDocument);
+                getXhbXmlDocumentRepository().save(xmlDocumentDaoEndpointCopy);
+                // Return the original document to continue processing it
+                return originalUpdatedDocument;
+            default:
+                LOG.error("Invalid CaTH AI Switcher value: {} - No endpoint set", cathAiSwitcher);
+                return origionalDocument;
+        }
+    }
+    
+    private Integer getCathAiSwitcher() {
+        return Integer.parseInt(getXhbConfigPropRepository()
+            .findByPropertyNameSafe(CATH_AI_SWITCHER).get(0).getPropertyValue());
     }
     
     private CathOAuth2Helper getCathOAuth2Helper() {
