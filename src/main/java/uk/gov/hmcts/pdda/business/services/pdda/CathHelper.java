@@ -299,7 +299,7 @@ public class CathHelper {
                     // Continue to the next document so this one is picked up in the next task
                     continue;
                 }
-                // CP Webpage
+                // CP Webpage & no endpoint assigned
                 if (document.getDocumentTitle().contains("WebPage_") 
                     && (document.getEndpoint() == null || document.getEndpoint().isEmpty())) {
                     transformCpXmlWebPageIntoHtml(document);
